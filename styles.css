@@ -96,3 +96,6 @@
 .analytics-project:first-child .experience-copy>p{padding-right:12px}.market-headings text{font-size:13px;letter-spacing:1.2px}
 .analytics-experience.scroll-reveal.is-visible .analytics-project .architecture-panel{opacity:1;transform:none}.analytics-experience.scroll-reveal .analytics-project .architecture-panel{transition:opacity .78s cubic-bezier(.2,.65,.25,1) .12s,transform .78s cubic-bezier(.2,.65,.25,1) .12s,border-color .24s ease}.analytics-experience.scroll-reveal.is-visible .analytics-project .architecture-panel{opacity:1;transform:none}
 .analytics-project{gap:clamp(18px,2vw,26px)}
+.analytics-project:first-child{gap:clamp(18px,2vw,26px)}
+.analytics-projects{gap:14px}.analytics-project,.analytics-project:first-child{gap:18px}.analytics-project:nth-child(2){align-items:start}
+.analytics-project:nth-child(2) .experience-copy{align-self:center}
