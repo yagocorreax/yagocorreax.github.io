@@ -10,4 +10,4 @@
 @media(max-width:390px){.hero h1{font-size:56px}.hero-actions{gap:18px}.experience-meta{font-size:8px}.architecture-strip span{font-size:8px}.project-card{grid-template-columns:21px minmax(0,1fr);gap:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-.hero h1 .hero-tagline{display:block;margin-top:22px;font-family:var(--sans);font-size:clamp(20px,2.2vw,28px);font-style:normal;font-weight:500;line-height:1.2;letter-spacing:-.035em;color:#edeaf0}
+.hero h1 .hero-tagline{display:block;margin-top:22px;font-family:var(--sans);font-size:clamp(20px,2.2vw,28px);font-style:normal;font-weight:620;line-height:1.2;letter-spacing:-.035em;color:#edeaf0}
