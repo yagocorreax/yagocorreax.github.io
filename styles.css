@@ -99,3 +99,8 @@
 .analytics-project:first-child{gap:clamp(18px,2vw,26px)}
 .analytics-projects{gap:14px}.analytics-project,.analytics-project:first-child{gap:18px}.analytics-project:nth-child(2){align-items:start}
 .analytics-project:nth-child(2) .experience-copy{align-self:center}
+/* Mesmo zoom da arquitetura PUIG nos componentes dos dois diagramas freelance */
+.market-node,.ret-node{transition:transform .22s ease,filter .22s ease;transform-box:fill-box;transform-origin:center}
+.market-node:hover,.market-node:focus-visible,.ret-node:hover,.ret-node:focus-visible{transform:scale(1.08);filter:drop-shadow(0 4px 8px #0009);outline:none}
+.market-node rect,.ret-node rect{transform:none}
+.market-node:hover rect,.market-node:focus-visible rect,.ret-node:hover rect,.ret-node:focus-visible rect{fill:#24202a;stroke:#c9a8f2;stroke-width:2.5;filter:none;transform:none}
