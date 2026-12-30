@@ -16,13 +16,13 @@ navigation?.querySelectorAll('a').forEach((link) => {
   });
 });
 
-document.querySelector('#year').textContent = new Date().getFullYear();
+// The detached signature row was removed from the closing panel.
 
 // Reveals de entrada conforme a rolagem, com respeito a preferencia por movimento reduzido.
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 if (!motionPreference.matches && 'IntersectionObserver' in window) {
   const revealTargets = document.querySelectorAll(
-    '.pre-about-statement, .intro-grid > div, .about-proof, .section-heading, .experience-card, .project-card, .cert-card, .stack-card, .contact-inner'
+    '.pre-about-statement, .intro-grid > div, .about-proof, .section-heading, .experience-card, .project-card, .cert-card, .stack-card'
   );
 
   revealTargets.forEach((element, index) => {
@@ -130,4 +130,22 @@ if (stackScrollArea && stackScrollSticky && stackTrack) {
     stackResizeObserver.observe(stackTrack);
   }
   measureStack();
+}
+// Keep the closing panel fixed beneath the page; the final scroll reveals it as the content moves up.
+// The contact panel is fixed, so send its links to the document's reveal point.
+document.querySelectorAll('a[href="#contato"]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    const bottom = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    window.scrollTo({ top: bottom, behavior });
+  });
+});
+const contactBand = document.querySelector('.contact-band');
+if (contactBand) {
+  const updateContactSpacing = () => {
+    document.body.style.paddingBottom = `${contactBand.offsetHeight}px`;
+  };
+  updateContactSpacing();
+  window.addEventListener('resize', updateContactSpacing);
 }
