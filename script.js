@@ -87,3 +87,47 @@ if (statement && statementWords?.length && !window.matchMedia('(prefers-reduced-
 } else {
   statementWords?.forEach((word) => word.classList.add('is-lit'));
 }
+// Horizontal Stack cards driven by vertical page scroll on desktop.
+const stackScrollArea = document.querySelector('.stack-scroll-area');
+const stackScrollSticky = stackScrollArea?.querySelector('.stack-scroll-sticky');
+const stackTrack = stackScrollArea?.querySelector('.stack-grid');
+const stackDesktop = window.matchMedia('(min-width: 761px)');
+const stackReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (stackScrollArea && stackScrollSticky && stackTrack) {
+  let stackFrame = 0;
+  const updateStackPosition = () => {
+    if (!stackDesktop.matches || stackReducedMotion.matches) return;
+    const maxTravel = Math.max(0, stackTrack.scrollWidth - stackScrollSticky.clientWidth);
+    const maxScroll = Math.max(1, stackScrollArea.offsetHeight - stackScrollSticky.clientHeight);
+    const progress = Math.min(1, Math.max(0, -stackScrollArea.getBoundingClientRect().top / maxScroll));
+    stackTrack.style.transform = `translate3d(${-maxTravel * progress}px, 0, 0)`;
+  };
+  const measureStack = () => {
+    if (stackDesktop.matches && !stackReducedMotion.matches) {
+      const maxTravel = Math.max(0, stackTrack.scrollWidth - stackScrollSticky.clientWidth);
+      stackScrollArea.style.height = `${stackScrollSticky.clientHeight + maxTravel}px`;
+      updateStackPosition();
+    } else {
+      stackScrollArea.style.height = '';
+      stackTrack.style.transform = '';
+    }
+  };
+  const queueStackUpdate = () => {
+    if (stackFrame) return;
+    stackFrame = window.requestAnimationFrame(() => {
+      updateStackPosition();
+      stackFrame = 0;
+    });
+  };
+  window.addEventListener('scroll', queueStackUpdate, { passive: true });
+  window.addEventListener('resize', measureStack, { passive: true });
+  stackDesktop.addEventListener('change', measureStack);
+  stackReducedMotion.addEventListener('change', measureStack);
+  if ('ResizeObserver' in window) {
+    const stackResizeObserver = new ResizeObserver(measureStack);
+    stackResizeObserver.observe(stackScrollSticky);
+    stackResizeObserver.observe(stackTrack);
+  }
+  measureStack();
+}
